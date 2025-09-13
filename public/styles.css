@@ -1,0 +1,258 @@
+@import url('https://fonts.googleapis.com/css2?family=Roboto:wght@400;500;700&family=Teko:wght@700&display=swap');
+
+:root {
+    --primary-color: #d4af37; /* Gold color for accents */
+    --background-color: #121212;
+    --surface-color: #1e1e1e;
+    --text-color: #e0e0e0;
+    --subtle-text-color: #a0a0a0;
+    --border-color: #333;
+}
+
+body {
+    font-family: 'Roboto', sans-serif;
+    background-color: var(--background-color);
+    color: var(--text-color);
+    margin: 0;
+    padding-top: 80px; /* Space for the fixed header */
+}
+
+.container {
+    width: 90%;
+    max-width: 1100px;
+    margin: 0 auto;
+}
+
+/* Header */
+header {
+    background-color: var(--surface-color);
+    padding: 20px 0;
+    position: fixed;
+    top: 0;
+    width: 100%;
+    z-index: 1000;
+    box-shadow: 0 4px 10px rgba(0, 0, 0, 0.5);
+    border-bottom: 2px solid var(--primary-color);
+}
+
+header .container {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+}
+
+.logo {
+    font-family: 'Teko', sans-serif;
+    font-size: 2.5rem;
+    color: var(--primary-color);
+    margin: 0;
+    letter-spacing: 2px;
+}
+
+.cta-button {
+    background-color: var(--primary-color);
+    color: var(--background-color);
+    padding: 10px 20px;
+    text-decoration: none;
+    font-weight: 700;
+    border-radius: 5px;
+    transition: background-color 0.3s, transform 0.2s;
+}
+
+.cta-button:hover {
+    background-color: #b89b31;
+    transform: translateY(-2px);
+}
+
+/* General Section Styling */
+section {
+    padding: 60px 0;
+}
+
+.section-title {
+    text-align: center;
+    font-family: 'Teko', sans-serif;
+    font-size: 3rem;
+    color: var(--primary-color);
+    margin-bottom: 40px;
+    letter-spacing: 1px;
+}
+
+.card-container {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+    gap: 30px;
+}
+
+/* Service & Barber Cards */
+.service-card, .barber-card {
+    background-color: var(--surface-color);
+    padding: 30px;
+    border-radius: 10px;
+    text-align: center;
+    border: 1px solid var(--border-color);
+    transition: transform 0.3s, box-shadow 0.3s;
+}
+
+.service-card:hover, .barber-card:hover {
+    transform: translateY(-10px);
+    box-shadow: 0 10px 20px rgba(0, 0, 0, 0.4);
+}
+
+/* Card icons */
+.card-icon {
+    font-size: 3rem;
+    color: var(--primary-color);
+    margin-bottom: 15px;
+    display: inline-block;
+    transition: transform 0.3s;
+    /* Removed background-color to prevent square */
+}
+
+/* fa-beard “icon” using CSS mask with mustache */
+.fas.fa-beard {
+    display: inline-block;
+    width: 3rem;
+    height: 3rem;
+    margin-bottom: 15px;
+    background-color: var(--primary-color); /* Only this has the beard color */
+    -webkit-mask: url('data:image/svg+xml;utf8,\
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 64 64">\
+  <path d="M16 20c0 0 4 24 16 24s16-24 16-24c0-8-16-8-16-8s-16 0-16 8z"/>\
+  <path d="M22 20c2 4 6 4 10 4s8 0 10-4" stroke="black" stroke-width="2" fill="none"/>\
+</svg>') no-repeat center / contain;
+    -webkit-mask-repeat: no-repeat;
+    -webkit-mask-position: center;
+    -webkit-mask-size: contain;
+    mask: url('data:image/svg+xml;utf8,\
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 64 64">\
+  <path d="M16 20c0 0 4 24 16 24s16-24 16-24c0-8-16-8-16-8s-16 0-16 8z"/>\
+  <path d="M22 20c2 4 6 4 10 4s8 0 10-4" stroke="black" stroke-width="2" fill="none"/>\
+</svg>') no-repeat center / contain;
+    mask-repeat: no-repeat;
+    mask-position: center;
+    mask-size: contain;
+}
+
+/* Hover effect: only scale + rotate, no color change */
+.service-card:hover .card-icon,
+.barber-card:hover .card-icon {
+    transform: scale(1.2) rotate(-5deg);
+}
+
+.service-card h3, .barber-card h3 {
+    font-size: 1.5rem;
+    margin: 10px 0;
+    color: #ffffff;
+}
+
+.barber-card img {
+    width: 120px;
+    height: 120px;
+    border-radius: 50%;
+    border: 3px solid var(--primary-color);
+    margin-bottom: 15px;
+    object-fit: cover;
+}
+
+.specialty {
+    color: var(--primary-color);
+    font-weight: 500;
+    margin-top: -5px;
+    margin-bottom: 10px;
+}
+
+.price {
+    font-size: 1.25rem;
+    font-weight: 700;
+    color: var(--primary-color);
+    margin-top: 15px;
+}
+
+
+/* Booking Form */
+.form-container {
+    background-color: var(--surface-color);
+    padding: 40px;
+    border-radius: 12px;
+    box-shadow: 0 10px 25px rgba(0, 0, 0, 0.5);
+    border: 1px solid var(--border-color);
+    max-width: 600px;
+    margin: 0 auto;
+}
+
+.subtitle {
+    text-align: center;
+    color: var(--subtle-text-color);
+    margin-top: -35px;
+    margin-bottom: 30px;
+}
+
+.form-group, .form-group-inline {
+    margin-bottom: 20px;
+}
+
+.form-group-inline {
+    display: flex;
+    gap: 20px;
+}
+
+.form-group-inline .form-group {
+    width: 100%;
+    margin-bottom: 0;
+}
+
+label {
+    display: block;
+    margin-bottom: 8px;
+    font-weight: 500;
+    color: #bbbbbb;
+}
+
+input[type="text"], input[type="date"], select {
+    width: 100%;
+    padding: 12px;
+    border-radius: 8px;
+    border: 1px solid #444;
+    background-color: #2c2c2c;
+    color: var(--text-color);
+    font-size: 1rem;
+    box-sizing: border-box;
+}
+
+.submit-btn {
+    width: 100%;
+    padding: 15px;
+    border: none;
+    border-radius: 8px;
+    background-color: var(--primary-color);
+    color: var(--background-color);
+    font-size: 1.1rem;
+    font-weight: 700;
+    cursor: pointer;
+    transition: background-color 0.3s;
+}
+
+.submit-btn:hover {
+    background-color: #b89b31;
+}
+
+.message {
+    text-align: center;
+    margin-top: 20px;
+    padding: 15px;
+    border-radius: 8px;
+    font-weight: 500;
+    display: none;
+}
+
+.message.success { display: block; background-color: #28a745; color: white; }
+.message.error { display: block; background-color: #dc3545; color: white; }
+
+/* Footer */
+footer {
+    background-color: var(--surface-color);
+    text-align: center;
+    padding: 20px 0;
+    margin-top: 60px;
+    border-top: 1px solid var(--border-color);

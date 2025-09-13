@@ -1,0 +1,122 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Clip & Style - Barber Booking</title>
+    <link rel="stylesheet" href="styles.css">
+    <!-- Font Awesome for icons -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.2/css/all.min.css">
+</head>
+<body>
+    <header>
+        <div class="container">
+            <h1 class="logo">Eastside Barbers</h1>
+            <a href="#booking-form" class="cta-button">Book Now</a>
+        </div>
+    </header>
+
+    <main class="container">
+        <!-- Services Section -->
+        <section id="services">
+            <h2 class="section-title">Our Services</h2>
+            <div class="card-container">
+                <div class="service-card">
+                    <i class="fas fa-cut card-icon"></i>
+                    <h3>Men's Haircut</h3>
+                    <p>A classic, tailored haircut to suit your style.</p>
+                    <div class="price">$35</div>
+                </div>
+               <!--  <div class="service-card">
+                    <i class="fas fa-female card-icon"></i>
+                    <h3>Women's Haircut</h3>
+                    <p>A professional and stylish cut and finish.</p>
+                    <div class="price">$50</div>
+                </div> -->
+                <div class="service-card">
+                    <i class="fas fa-beard card-icon"></i>
+                    <h3>Beard Trim</h3>
+                    <p>Expert shaping and trimming for a perfect look.</p>
+                    <div class="price">$25</div>
+                </div>
+            </div>
+        </section>
+
+        <!-- Barbers Section -->
+        <section id="barbers">
+            <h2 class="section-title">Meet Our Barbers</h2>
+            <div class="card-container">
+                <div class="barber-card">
+                    <img src="https://placehold.co/150x150/e0e0e0/000?text=Elvis" alt="Barber Elvis">
+                    <h3>Elvis Stylo</h3>
+                    <p class="specialty">Master Barber</p>
+                    <p>With over 15 years of experience, Elvis specializes in classic cuts and traditional hot towel shaves.</p>
+                </div>
+               <!--  <div class="barber-card">
+                    <img src="https://placehold.co/150x150/e0e0e0/000?text=Alex" alt="Barber Alex">
+                    <h3>Alex</h3>
+                    <p class="specialty">Modern Stylist</p>
+                    <p>Alex is our expert in modern fades, texturing, and creative styles. Perfect for a fresh, new look.</p>
+                </div> -->
+            </div>
+        </section>
+
+        <!-- Booking Form Section -->
+        <section id="booking-section">
+            <div class="form-container">
+                <h2 class="section-title">Book Your Appointment</h2>
+                <p class="subtitle">Quick & Easy Online Booking</p>
+                
+                <form id="booking-form">
+                    <div class="form-group">
+                        <label for="name">Your Name</label>
+                        <input type="text" id="name" name="name" required>
+                    </div>
+                    
+                    <div class="form-group">
+                        <label for="service">Select Service</label>
+                        <select id="service" name="service" required>
+                            <option value="">-- Please choose a service --</option>
+                            <option value="Men's Haircut">Men's Haircut ($35)</option>
+                            <option value="Women's Haircut">Women's Haircut ($50)</option>
+                            <option value="Beard Trim">Beard Trim ($25)</option>
+                            <option value="The Full Package">The Full Package ($60)</option>
+                        </select>
+                    </div>
+                    
+                    <div class="form-group-inline">
+                        <div class="form-group">
+                            <label for="date">Date</label>
+                            <input type="date" id="date" name="date" required>
+                        </div>
+                        <div class="form-group">
+                            <label for="time">Time</label>
+                            <select id="time" name="time" required>
+                                <option value="">-- Select a time --</option>
+                                <option value="09:00 AM">09:00 AM</option>
+                                <option value="10:00 AM">10:00 AM</option>
+                                <option value="11:00 AM">11:00 AM</option>
+                                <option value="01:00 PM">01:00 PM</option>
+                                <option value="02:00 PM">02:00 PM</option>
+                                <option value="03:00 PM">03:00 PM</option>
+                            </select>
+                        </div>
+                    </div>
+                    
+                    <button type="submit" class="submit-btn">Confirm Booking</button>
+                </form>
+                
+                <div id="confirmation-message" class="message"></div>
+            </div>
+        </section>
+    </main>
+
+    <footer>
+        <div class="container">
+            <p>&copy; 2025 Clip & Style. All Rights Reserved.</p>
+        </div>
+    </footer>
+
+    <script src="index.js"></script>
+</body>
+</html>
